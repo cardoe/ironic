@@ -171,18 +171,6 @@ SAMPLES = {
 }
 
 
-# Samples known not to match their schema, with the reason. Remove the entry
-# once the underlying issue is fixed.
-KNOWN_FAILURES = {
-    # The chassis controller emits ``nodes`` as a list wrapped in a tuple
-    # (trailing comma in ``convert_with_links``) and the schema mirrors that,
-    # while the samples document the intended flat list of links.
-    'chassis-list-details-response.json': 'chassis nodes link nesting',
-    'chassis-show-response.json': 'chassis nodes link nesting',
-    'chassis-update-response.json': 'chassis nodes link nesting',
-}
-
-
 def _latest_schema(controller, method, attr):
     cls = importutils.import_class(_V1 + controller)
     schemas = getattr(getattr(cls, method), attr, None)
@@ -208,8 +196,6 @@ class TestApiRefSamples(base.TestCase):
     def test_samples_match_schemas(self):
         failures = []
         for sample, (controller, method, attr) in sorted(SAMPLES.items()):
-            if sample in KNOWN_FAILURES:
-                continue
             schema = _latest_schema(controller, method, attr)
             if schema is None:
                 failures.append('%s: %s.%s has no %s'
