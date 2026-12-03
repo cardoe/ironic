@@ -53,6 +53,14 @@
         - openstacksdk-functional-devstack:
             files:
               - ^ironic/api/.*$
+        # Generates the OpenAPI spec with openstack/codegenerator, which
+        # also publishes it. Catches API changes that break generation.
+        - codegenerator-openapi-baremetal-tips-with-api-ref:
+            voting: false
+            files:
+              - ^api-ref/.*$
+              - ^ironic/api/.*$
+              - ^zuul.d/project.yaml$
         #####################################################################
         # Grenade should be removed in advance of the unmaintained branches #
         # as it doesn't know how to upgrade from an unmaintained branch.    #
